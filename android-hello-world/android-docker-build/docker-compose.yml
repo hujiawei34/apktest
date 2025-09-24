@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  android-build:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    environment:
+      - ANDROID_HOME=/opt/android-sdk
+      - PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
+    command: ["./scripts/build.sh"]
