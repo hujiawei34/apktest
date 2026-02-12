@@ -1,1 +1,15 @@
-android-studio/
+# Gradle
+.gradle/
+/build/
+**/build/
+
+# Local configuration
+local.properties
+
+# IntelliJ
+*.iml
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

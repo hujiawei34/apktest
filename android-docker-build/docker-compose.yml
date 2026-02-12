@@ -1,0 +1,17 @@
+version: '3.8'
+
+networks:
+  default:
+    driver: bridge
+
+services:
+  android-build:
+    image: dev_container
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      - ANDROID_HOME=/opt/android-sdk
+      - PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
+    # command: ["/app/scripts/build.sh"]
+    command: ["tail", "-f", "/dev/null"]
